@@ -1,0 +1,74 @@
+# 在 GitHub 的 Windows 机器上生成 Windows 版 exe，并挂到 Release 上。
+name: Windows build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths:
+      - 'windows/**'
+      - 'motion/**'
+      - '.github/workflows/windows-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: windows-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Publish single-file exe
+        shell: pwsh
+        run: >
+          dotnet publish windows/DesktopDance.csproj
+          -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true
+          -p:DebugType=none
+          -o publish
+
+      - name: Rename and compute SHA256
+        shell: pwsh
+        run: |
+          Copy-Item publish/XiaoHuanXiongDance.exe XiaoHuanXiongDance.exe
+          $f = Get-Item XiaoHuanXiongDance.exe
+          "Size: {0:N1} MB" -f ($f.Length / 1MB)
+          $hash = (Get-FileHash XiaoHuanXiongDance.exe -Algorithm SHA256).Hash
+          "SHA256: $hash"
+          "### Windows build`n`n- Size: {0:N1} MB`n- SHA256: ``{1}``" -f ($f.Length / 1MB), $hash >> $env:GITHUB_STEP_SUMMARY
+
+      - name: Upload exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: XiaoHuanXiongDance-win
+          path: XiaoHuanXiongDance.exe
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Attach exe to tagged release (v* only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          gh release view $tag --repo "${{ github.repository }}" *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag --repo "${{ github.repository }}" --title "$tag" --generate-notes
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+          }
+          gh release upload $tag XiaoHuanXiongDance.exe --repo "${{ github.repository }}" --clobber
+          if ($LASTEXITCODE -ne 0) { exit 1 }

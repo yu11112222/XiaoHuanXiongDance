@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <LangVersion>12</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>XiaoHuanXiongDance</AssemblyName>
+    <RootNamespace>DesktopDance</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>小浣熊桌面舞</Product>
+    <AssemblyTitle>小浣熊桌面舞</AssemblyTitle>
+    <Authors>小浣熊桌面舞</Authors>
+    <Company>小浣熊桌面舞</Company>
+    <Copyright>基于 DesktopDance 改编（原作者 Jennifer Fang），非商业用途。</Copyright>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <SatelliteResourceLanguages>zh-Hans;en</SatelliteResourceLanguages>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 系统声音回环采集（WASAPI loopback）。MIT 许可。 -->
+    <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 小浣熊跳舞的动作数据：构建时嵌进 exe -->
+    <EmbeddedResource Include="..\motion\basketball-motion.json" LogicalName="basketball-motion.json" Link="basketball-motion.json" />
+  </ItemGroup>
+
+</Project>
