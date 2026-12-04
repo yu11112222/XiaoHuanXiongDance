@@ -133,3 +133,4 @@ dotnet publish windows/DesktopDance.csproj -c Release -r win-x64 --self-containe
 听系统声音用了第三方库 [NAudio](https://github.com/naudio/NAudio)（MIT 许可，声明全文见 [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md)）。
 
 © 2026 Jennifer Fang。采用 [PolyForm Noncommercial 1.0.0](../LICENSE) 许可：个人和非商业用途可以免费使用、修改、分享，需保留署名和许可说明；**不允许任何商业用途**。需要商业授权请在本仓库提 Issue 联系作者。
+
