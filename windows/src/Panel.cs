@@ -20,6 +20,7 @@ namespace DesktopDance
         readonly ComboBox modeBox = new ComboBox();
         readonly CheckBox autoChk = new CheckBox();
         readonly ComboBox ballBox = new ComboBox();
+        readonly ComboBox danceBox = new ComboBox();
         readonly CheckBox sysChk = new CheckBox();
         readonly Slider speedSlider = new Slider { Minimum = 0.5, Maximum = 2, Value = 1 };
         readonly Slider ampSlider = new Slider { Minimum = 0.3, Maximum = 2, Value = 1 };
@@ -34,7 +35,7 @@ namespace DesktopDance
         readonly TextBlock sysText = new TextBlock { TextWrapping = TextWrapping.Wrap };
         readonly TextBlock hideText = new TextBlock { TextWrapping = TextWrapping.Wrap };
         // 每一行左边的小标题（模式 / 舞台 / …）
-        readonly TextBlock capMode = Caption(), capBall = Caption(), capSpeed = Caption(),
+        readonly TextBlock capMode = Caption(), capBall = Caption(), capDance = Caption(), capSpeed = Caption(),
                            capAmp = Caption(), capCount = Caption(), capLang = Caption();
         bool updating;
         bool hideUnsupported;
@@ -131,6 +132,14 @@ namespace DesktopDance
                 this.settings.Save();
             };
 
+            danceBox.Width = 250;
+            danceBox.SelectionChanged += (s, e) =>
+            {
+                if (updating) return;
+                int i = danceBox.SelectedIndex;
+                c.DanceName = i == 1 ? "raccoon" : "girl";
+            };
+
             sysChk.Content = sysText;
             sysChk.Margin = new Thickness(0, 0, 0, 9);
             sysChk.Click += (s, e) =>
@@ -179,6 +188,7 @@ namespace DesktopDance
             var stack = new StackPanel { Margin = new Thickness(16, 14, 16, 14) };
             stack.Children.Add(Row(startBtn, pauseBtn, restoreBtn));
             stack.Children.Add(Row(capMode, modeBox, autoChk));
+            stack.Children.Add(Row(capDance, danceBox));
             stack.Children.Add(Row(capBall, ballBox));
             stack.Children.Add(sysChk);
             stack.Children.Add(SliderRow(capSpeed, speedSlider));

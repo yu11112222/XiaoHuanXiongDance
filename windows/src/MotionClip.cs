@@ -65,11 +65,17 @@ namespace DesktopDance
 
         public static MotionClip? LoadEmbedded()
         {
+            return LoadEmbedded("basketball-motion.json");
+        }
+
+        /// <summary>按资源名加载 exe 内置的动作数据。</summary>
+        public static MotionClip? LoadEmbedded(string resourceName)
+        {
             try
             {
-                using var s = Assembly.GetExecutingAssembly().GetManifestResourceStream("basketball-motion.json");
-                if (s == null) { Log.Write("exe 里没有找到动作数据"); return null; }
-                return TryParse(s, "内置动作数据");
+                using var s = Assembly.GetExecutingAssembly().GetManifestResourceStream(resourceName);
+                if (s == null) { Log.Write("exe 里没有找到动作数据：" + resourceName); return null; }
+                return TryParse(s, "内置动作数据 " + resourceName);
             }
             catch (Exception ex) { Log.Write("读内置动作数据失败：" + ex.Message); return null; }
         }

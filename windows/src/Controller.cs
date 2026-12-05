@@ -49,6 +49,7 @@ namespace DesktopDance
         double amp = 1;
         int targetCount = 48;
         string ballName = "";
+        string danceName = "girl";   // 当前舞蹈：girl = 小女孩舞，raccoon = 小浣熊舞
 
         public DanceMode Mode { get => mode; set { if (mode != value) { mode = value; ModeChanged(); } } }
         public bool Portrait { get => portrait; set { if (portrait != value) { portrait = value; LayoutStage(true); } } }
@@ -75,6 +76,20 @@ namespace DesktopDance
         {
             get => useSystemAudio;
             set { if (useSystemAudio != value) { useSystemAudio = value; if (IsActive) RestartAudio(); } }
+        }
+
+        /// <summary>当前舞蹈："girl" 小女孩舞，"raccoon" 小浣熊舞。</summary>
+        public string DanceName
+        {
+            get => danceName;
+            set
+            {
+                value = value == "raccoon" ? "raccoon" : "girl";
+                if (danceName == value) return;
+                danceName = value;
+                Log.Write("切换舞蹈：" + (danceName == "raccoon" ? "小浣熊舞" : "小女孩舞"));
+                if (IsActive) ScheduleReload();
+            }
         }
 
         // ---- 状态 ----
@@ -295,7 +310,7 @@ namespace DesktopDance
             choreo.IconSize = res.IconDip;
             choreo.GridW = res.CellW;
             choreo.GridH = res.CellH;
-            choreo.Clip = MotionClip.LoadDefault();
+            choreo.Clip = danceName == "raccoon" ? MotionClip.LoadEmbedded("raccoon-motion.json") : MotionClip.LoadDefault();
             UpdateBall();
             LayoutStage(false);
             if (!reload)

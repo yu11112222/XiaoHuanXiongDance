@@ -28,8 +28,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- 小浣熊跳舞的动作数据：构建时嵌进 exe -->
+    <!-- 两个舞蹈的动作数据：构建时嵌进 exe -->
+    <!-- 小女孩舞（默认） -->
     <EmbeddedResource Include="..\motion\basketball-motion.json" LogicalName="basketball-motion.json" Link="basketball-motion.json" />
+    <!-- 小浣熊舞 -->
+    <EmbeddedResource Include="..\motion\raccoon-motion.json" LogicalName="raccoon-motion.json" Link="raccoon-motion.json" />
   </ItemGroup>
 
 </Project>
