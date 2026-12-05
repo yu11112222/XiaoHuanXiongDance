@@ -216,13 +216,13 @@ namespace DesktopDance
                 hint.Text = L.T("Esc：立刻恢复桌面", "Press Esc to restore instantly");
 
                 capMode.Text = L.T("模式", "Mode");
-                capBall.Text = L.T("小浣熊", "Raccoon");
+                capBall.Text = L.T("裆部图标", "Crotch icon");
                 capSpeed.Text = L.T("速度", "Speed");
                 capAmp.Text = L.T("幅度", "Size");
                 capCount.Text = L.T("数量", "Number");
                 capLang.Text = L.T("语言", "Language");
 
-                ballBox.ToolTip = L.T("「小浣熊跳舞」模式里用哪个图标当主角", "Which icon plays the main role in Raccoon Dance mode");
+                ballBox.ToolTip = L.T("选一个图标固定在人物裆部（比如 QQ，节目效果拉满）", "Pick an icon to pin at the figure's crotch (e.g. QQ, for maximum comedy)");
                 sysChk.ToolTip = L.T("勾上：听电脑正在播的声音（网易云、抖音、浏览器都行）打拍子，不用麦克风。不勾或没声音：用内置 120 拍",
                                      "Ticked: follows the beat of whatever this PC is playing (music app, video, browser); no microphone is used. Unticked or silent: uses a built-in 120 BPM beat");
                 hideChk.ToolTip = L.T("勾上后，本窗口不会出现在截图和录屏里（跳舞的图标不受影响）",

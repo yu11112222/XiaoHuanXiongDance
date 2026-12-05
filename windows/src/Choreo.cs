@@ -347,8 +347,9 @@ namespace DesktopDance
             double k = M.Clamp(spacing / IconSize * 1.25, 0.34, 1.0);
 
             var list = new List<Pose>(n + 4);
-            double ballScale = Math.Min(k * 1.7, 1.25);
-            list.Add(new Pose(Scr(ball), spin, ballScale, ballScale, sk.BallAlpha, 2000));
+            double ballScale = Math.Min(k * 2.4, 1.8);
+            // 特殊图标（原名"篮球"，现改为"裆部主角"）：固定在胯部 hip 位置，放大，跟着胯一起动
+            list.Add(new Pose(Scr(hip), th * 0.3, ballScale, ballScale, 1, 2000));
             // 头：一圈
             int hc = counts[0];
             for (int j = 0; j < hc; j++)
