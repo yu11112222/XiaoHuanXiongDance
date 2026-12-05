@@ -226,6 +226,7 @@ namespace DesktopDance
                 hint.Text = L.T("Esc：立刻恢复桌面", "Press Esc to restore instantly");
 
                 capMode.Text = L.T("模式", "Mode");
+                capDance.Text = L.T("舞蹈", "Dance");
                 capBall.Text = L.T("裆部图标", "Crotch icon");
                 capSpeed.Text = L.T("速度", "Speed");
                 capAmp.Text = L.T("幅度", "Size");
@@ -242,6 +243,13 @@ namespace DesktopDance
                 modeBox.Items.Clear();
                 foreach (DanceMode m in DanceModes.All) modeBox.Items.Add(DanceModes.Title(m));
                 modeBox.SelectedIndex = Array.IndexOf(DanceModes.All, c.Mode);
+
+                // 舞蹈名换一遍
+                danceBox.Items.Clear();
+                danceBox.Items.Add(L.T("小女孩舞", "Girl dance"));
+                danceBox.Items.Add(L.T("小浣熊舞", "Raccoon dance"));
+                danceBox.SelectedIndex = c.DanceName == "raccoon" ? 1 : 0;
+
                 langBox.SelectedIndex = zh ? 0 : 1;
             }
             finally { updating = false; }
